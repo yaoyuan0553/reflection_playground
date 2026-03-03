@@ -1,0 +1,45 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "toolchainFile": "${sourceDir}/cmake/toolchain-clang-p2996.cmake",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CLANG_P2996_ROOT": ""
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug (clang-p2996)",
+            "description": "Debug build using the bloomberg/clang-p2996 experimental fork",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release (clang-p2996)",
+            "description": "Release build using the bloomberg/clang-p2996 experimental fork",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build/release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug",
+            "configurePreset": "debug"
+        },
+        {
+            "name": "release",
+            "configurePreset": "release"
+        }
+    ]
+}
