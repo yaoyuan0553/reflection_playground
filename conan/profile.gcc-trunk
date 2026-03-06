@@ -1,0 +1,18 @@
+# Sample Conan profile for GCC trunk.
+#
+# Copy to ~/.conan2/profiles/gcc-trunk and adjust the compiler path/version.
+#
+# Usage:
+#   conan install . --profile=gcc-trunk --build=missing
+
+[settings]
+os=Linux
+arch=x86_64
+build_type=Debug
+compiler=gcc
+compiler.version=15
+compiler.libcxx=libstdc++11
+compiler.cppstd=26
+
+[conf]
+tools.build:compiler_executables={"c": "/path/to/gcc-trunk/bin/gcc", "cpp": "/path/to/gcc-trunk/bin/g++"}

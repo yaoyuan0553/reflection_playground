@@ -17,20 +17,22 @@
         },
         {
             "name": "debug",
-            "displayName": "Debug (gcc-trunk)",
-            "description": "Debug build using the gcc trunk (16) compiler",
+            "displayName": "Debug (GCC trunk + Conan)",
+            "description": "Debug build using GCC trunk; run 'conan install . -s build_type=Debug --build=missing' first",
             "inherits": "base",
             "binaryDir": "${sourceDir}/build/debug",
+            "toolchainFile": "${sourceDir}/build/debug/generators/conan_toolchain.cmake",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
         },
         {
             "name": "release",
-            "displayName": "Release (gcc-trunk)",
-            "description": "Release build using the gcc trunk (16) compiler",
+            "displayName": "Release (GCC trunk + Conan)",
+            "description": "Release build using GCC trunk; run 'conan install . -s build_type=Release --build=missing' first",
             "inherits": "base",
             "binaryDir": "${sourceDir}/build/release",
+            "toolchainFile": "${sourceDir}/build/release/generators/conan_toolchain.cmake",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }

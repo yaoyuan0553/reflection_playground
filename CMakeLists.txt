@@ -14,11 +14,12 @@ message(STATUS "CMAKE_CXX_COMPILER_ROOT_PATH: ${CMAKE_CXX_COMPILER_ROOT_PATH}")
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(absl REQUIRED)
+
 add_executable(hello_reflection
     src/main.cpp
 )
 
-# Flags required for the bloomberg/clang-p2996 experimental fork.
 # -freflection        : enables core P2996 reflection support
 # -freflection-latest : additionally enables expansion statements (P1306),
 # parameter reflection (P3096), annotations (P3394), etc.
@@ -37,7 +38,7 @@ target_compile_definitions(hello_reflection PRIVATE __glibcxx_reflection=202506)
 
 # target_link_directories(hello_reflection PRIVATE "${CMAKE_CXX_COMPILER_ROOT_PATH}/lib64")
 
-# we use gcc trunk
-# clang-p2996 requires its own libc++ which includes the <meta> header.
-# target_compile_options(hello_reflection PRIVATE -stdlib=libc++)
-# target_link_options(hello_reflection PRIVATE -stdlib=libc++)
+target_link_libraries(hello_reflection PRIVATE
+    absl::base
+    absl::strings
+)
