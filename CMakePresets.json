@@ -1,20 +1,24 @@
 {
     "version": 6,
-    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
     "configurePresets": [
         {
             "name": "base",
             "hidden": true,
-            "toolchainFile": "${sourceDir}/cmake/toolchain-clang-p2996.cmake",
             "generator": "Ninja",
             "cacheVariables": {
-                "CLANG_P2996_ROOT": ""
+                "CMAKE_C_COMPILER": "/usr/bin/gcc",
+                "CMAKE_CXX_COMPILER": "/usr/bin/g++"
             }
         },
         {
             "name": "debug",
-            "displayName": "Debug (clang-p2996)",
-            "description": "Debug build using the bloomberg/clang-p2996 experimental fork",
+            "displayName": "Debug (gcc-trunk)",
+            "description": "Debug build using the gcc trunk (16) compiler",
             "inherits": "base",
             "binaryDir": "${sourceDir}/build/debug",
             "cacheVariables": {
@@ -23,8 +27,8 @@
         },
         {
             "name": "release",
-            "displayName": "Release (clang-p2996)",
-            "description": "Release build using the bloomberg/clang-p2996 experimental fork",
+            "displayName": "Release (gcc-trunk)",
+            "description": "Release build using the gcc trunk (16) compiler",
             "inherits": "base",
             "binaryDir": "${sourceDir}/build/release",
             "cacheVariables": {
